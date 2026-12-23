@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendrix - Register</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth">
+  <main class="shell">
+    <section class="hero">
+      <div class="logo"><span>&#10003;</span> Attendrix</div>
+      <h1>Stay above <em>75%</em>, stress free.</h1>
+      <p>Track every lecture, subject by subject, and know exactly where you stand.</p>
+      <div class="ring"><b>75%</b><small>minimum</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>Create Account</h2>
+      <p class="sub">Register once, then log in any time.</p>
+      {{MESSAGE}}
+      <form method="post" action="/register">
+        <label>Name
+          <input type="text" name="name" maxlength="49" placeholder="Your full name" required autofocus>
+        </label>
+        <div class="row">
+          <label>Division
+            <input type="text" name="div" maxlength="9" pattern="[A-Za-z0-9]+" placeholder="A" required>
+          </label>
+          <label>Roll No
+            <input type="number" name="roll" min="1" max="999999" placeholder="12" required>
+          </label>
+        </div>
+        <label>Password
+          <input type="password" name="pass" maxlength="19" placeholder="Up to 19 characters" required>
+        </label>
+        <button class="primary">Register</button>
+      </form>
+      <p class="switch">Already registered? <a href="/">Log in</a></p>
+    </section>
+  </main>
+</body>
+</html>

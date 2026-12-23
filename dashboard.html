@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendrix - Attendance Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app">
+  <nav>
+    <div class="logo"><span>&#10003;</span> Attendrix</div>
+    <form method="post" action="/logout"><button class="ghost">Save &amp; Exit</button></form>
+  </nav>
+
+  <main class="wrap">
+    <section class="banner">
+      <div>
+        <h1>Welcome, {{NAME}}!</h1>
+        <p>Division {{DIV}} &middot; Roll No {{ROLL}}</p>
+      </div>
+      <div class="stats">
+        <div><b>{{SUBJECTS}}</b><small>Subjects</small></div>
+        <div><b>{{OVERALL}}</b><small>Overall</small></div>
+      </div>
+    </section>
+
+    {{MESSAGE}}
+
+    <form class="add" method="post" action="/add">
+      <input type="text" name="subject" maxlength="49" placeholder="New subject name, e.g. Mathematics" required>
+      <button class="primary">Add Subject</button>
+    </form>
+
+    <section class="grid">{{CARDS}}</section>
+
+    <details>
+      <summary>View output from the C program</summary>
+      <pre>{{OUTPUT}}</pre>
+    </details>
+  </main>
+</body>
+</html>
